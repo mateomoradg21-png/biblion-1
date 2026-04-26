@@ -1,0 +1,173 @@
+<div class="admin-container">
+    <!-- Stats Section -->
+    <div class="admin-stats">
+        <div class="stat-card">
+            <div class="stat-number" id="totalUsers">0</div>
+            <div class="stat-label">Usuarios Totales</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="totalContent">0</div>
+            <div class="stat-label">Contenido Total</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="pendingContent">0</div>
+            <div class="stat-label">Contenido Pendiente</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="repositorioContent">0</div>
+            <div class="stat-label">Repositorio</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="conocimientoContent">0</div>
+            <div class="stat-label">Conocimiento</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="bibliotecaContent">0</div>
+            <div class="stat-label">Biblioteca</div>
+        </div>
+    </div>
+
+    <!-- Users Management Section -->
+    <div class="admin-section">
+        <div class="section-header">
+            <h2>Gestión de Usuarios</h2>
+            <div class="section-actions">
+                <button class="btn btn-ghost btn-sm" id="refreshUsers">
+                    <span>🔄</span>
+                    <span>Actualizar</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="users-table-container">
+            <table class="users-table" id="usersTable">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Fecha de Registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="5" class="loading-row">
+                            <div class="loading-state">
+                                <div class="spinner"></div>
+                                <p>Cargando usuarios...</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- System Info Section -->
+    <div class="admin-section">
+        <div class="section-header">
+            <h2>Información del Sistema</h2>
+        </div>
+
+        <div class="system-info-grid">
+            <div class="info-card">
+                <h3>Base de Datos</h3>
+                <div class="info-content">
+                    <div class="info-item">
+                        <span class="info-label">URL:</span>
+                        <span class="info-value">https://dfuwfyqhlxnskxrgcvrc.supabase.co</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Estado:</span>
+                        <span class="info-value status-online">🟢 Conectado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Aplicación</h3>
+                <div class="info-content">
+                    <div class="info-item">
+                        <span class="info-label">Versión:</span>
+                        <span class="info-value">1.0.0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Entorno:</span>
+                        <span class="info-value">Producción</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Storage</h3>
+                <div class="info-content">
+                    <div class="info-item">
+                        <span class="info-label">Buckets:</span>
+                        <span class="info-value">repositorio, conocimiento</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Políticas:</span>
+                        <span class="info-value">Configuradas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Role Change Modal -->
+<div class="modal" id="roleModal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Cambiar Rol de Usuario</h3>
+            <button class="modal-close" id="closeRoleModal">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="user-info">
+                <div class="user-avatar" id="roleModalAvatar">
+                    <span>👤</span>
+                </div>
+                <div class="user-details">
+                    <div class="user-name" id="roleModalName">Usuario</div>
+                    <div class="user-email" id="roleModalEmail">email@example.com</div>
+                </div>
+            </div>
+
+            <form id="roleForm">
+                <div class="form-group">
+                    <label for="roleSelect">Nuevo Rol</label>
+                    <select id="roleSelect" required>
+                        <option value="alumno">Alumno</option>
+                        <option value="docente">Docente</option>
+                        <option value="moderador">Moderador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+                <div class="role-descriptions">
+                    <div class="role-desc">
+                        <strong>Alumno:</strong> Puede ver contenido aprobado y subir contenido (pendiente de aprobación).
+                    </div>
+                    <div class="role-desc">
+                        <strong>Docente:</strong> Igual que alumno + puede subir contenido marcado como docente.
+                    </div>
+                    <div class="role-desc">
+                        <strong>Moderador:</strong> Puede aprobar/rechazar contenido y ver panel de moderación.
+                    </div>
+                    <div class="role-desc">
+                        <strong>Administrador:</strong> Acceso total, puede cambiar roles de usuarios.
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" id="cancelRoleChange">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Cambiar Rol</span>
+                        <span class="btn-loader" style="display: none;">Cambiando...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

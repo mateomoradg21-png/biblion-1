@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblion — Biblioteca Digital Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <span class="logo">📚</span>
+                    <h1 class="logo-text">Biblion</h1>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span>☰</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#repositorio" class="nav-link" data-module="repositorio">
+                            <span class="nav-icon">📁</span>
+                            <span class="nav-text">Repositorio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#conocimiento" class="nav-link" data-module="conocimiento">
+                            <span class="nav-icon">🧠</span>
+                            <span class="nav-text">Conocimiento</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#biblioteca" class="nav-link" data-module="biblioteca">
+                            <span class="nav-icon">📖</span>
+                            <span class="nav-text">Biblioteca</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#favoritos" class="nav-link" data-module="favoritos">
+                            <span class="nav-icon">❤️</span>
+                            <span class="nav-text">Favoritos</span>
+                        </a>
+                    </li>
+                    <li class="nav-item nav-item-admin" style="display: none;">
+                        <a href="#moderacion" class="nav-link" data-module="moderacion">
+                            <span class="nav-icon">⚖️</span>
+                            <span class="nav-text">Moderación</span>
+                        </a>
+                    </li>
+                    <li class="nav-item nav-item-admin" style="display: none;">
+                        <a href="#admin" class="nav-link" data-module="admin">
+                            <span class="nav-icon">👤</span>
+                            <span class="nav-text">Administración</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">
+                        <span>👤</span>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Usuario</div>
+                        <div class="user-role" id="userRole">Alumno</div>
+                    </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="logoutBtn">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span>☰</span>
+                    </button>
+                    <h2 class="page-title" id="pageTitle">Repositorio</h2>
+                </div>
+
+                <div class="header-center">
+                    <div class="search-container">
+                        <input type="text" id="globalSearch" placeholder="Buscar contenido..." class="search-input">
+                        <button class="search-btn">
+                            <span>🔍</span>
+                        </button>
+                        <div id="searchResults" class="search-results" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="notifications-container">
+                        <button class="notifications-btn" id="notificationsBtn">
+                            <span class="notifications-icon">🔔</span>
+                            <span class="notifications-badge" id="notificationsBadge" style="display: none;">0</span>
+                        </button>
+                        <div class="notifications-dropdown" id="notificationsDropdown" style="display: none;">
+                            <div class="notifications-header">
+                                <h3>Notificaciones</h3>
+                                <button class="btn btn-ghost btn-sm" id="markAllReadBtn">Marcar todas como leídas</button>
+                            </div>
+                            <div class="notifications-list" id="notificationsList">
+                                <!-- Notifications will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="uploadBtn">
+                        <span>➕</span>
+                        <span>Subir Contenido</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea">
+                <!-- Dynamic content will be loaded here -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Cargando contenido...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Subir Contenido</h3>
+                <button class="modal-close" id="closeUploadModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="uploadTitle">Título *</label>
+                        <input type="text" id="uploadTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="uploadDescription">Descripción</label>
+                        <textarea id="uploadDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="uploadModule">Módulo *</label>
+                            <select id="uploadModule" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="repositorio">Repositorio</option>
+                                <option value="conocimiento">Conocimiento</option>
+                                <option value="biblioteca">Biblioteca</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="uploadCategory">Categoría *</label>
+                            <select id="uploadCategory" required>
+                                <option value="">Seleccionar módulo primero...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" id="repositorioFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="uploadYear">Año</label>
+                            <select id="uploadYear">
+                                <option value="">Seleccionar...</option>
+                                <option value="1ro">1ro</option>
+                                <option value="2do">2do</option>
+                                <option value="3ro">3ro</option>
+                                <option value="4to">4to</option>
+                                <option value="5to">5to</option>
+                                <option value="6to">6to</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="uploadSubject">Materia</label>
+                            <input type="text" id="uploadSubject" placeholder="Ej: Matemática">
+                        </div>
+                    </div>
+                    <div class="form-group" id="subjectField" style="display: none;">
+                        <label for="uploadSubjectGeneral">Materia</label>
+                        <input type="text" id="uploadSubjectGeneral" placeholder="Ej: Programación">
+                    </div>
+                    <div class="form-group">
+                        <label for="uploadTags">Tags</label>
+                        <input type="text" id="uploadTags" placeholder="Separados por comas">
+                    </div>
+                    <div class="form-group">
+                        <label>Contenido</label>
+                        <div class="upload-options">
+                            <label class="radio-option">
+                                <input type="radio" name="contentType" value="file" checked>
+                                <span>Subir archivo</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="contentType" value="url">
+                                <span>URL externa</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group" id="fileUploadGroup">
+                        <label for="uploadFile">Archivo</label>
+                        <input type="file" id="uploadFile" accept=".pdf,.doc,.docx,.txt,.jpg,.png">
+                    </div>
+                    <div class="form-group" id="urlUploadGroup" style="display: none;">
+                        <label for="uploadUrl">URL externa</label>
+                        <input type="url" id="uploadUrl" placeholder="https://...">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-ghost" id="cancelUpload">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">Subir</span>
+                            <span class="btn-loader" style="display: none;">Subiendo...</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Detail Modal -->
+    <div class="modal" id="detailModal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="detailTitle">Título del contenido</h3>
+                <button class="modal-close" id="closeDetailModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="content-detail">
+                    <div class="detail-meta">
+                        <span class="detail-module" id="detailModule"></span>
+                        <span class="detail-category" id="detailCategory"></span>
+                        <span class="detail-date" id="detailDate"></span>
+                    </div>
+                    <div class="detail-description" id="detailDescription"></div>
+                    <div class="detail-tags" id="detailTags"></div>
+                    <div class="detail-author">
+                        <span>Autor: </span>
+                        <span id="detailAuthor"></span>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-primary" id="downloadBtn">
+                            <span>⬇️</span>
+                            <span>Descargar</span>
+                        </button>
+                        <button class="btn btn-ghost" id="favoriteBtn">
+                            <span>❤️</span>
+                            <span>Agregar a favoritos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/supabase-client.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/router.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/notifications.js"></script>
+    <script type="module" src="js/search.js"></script>
+    <script type="module" src="js/repositorio.js"></script>
+    <script type="module" src="js/conocimiento.js"></script>
+    <script type="module" src="js/biblioteca.js"></script>
+    <script type="module" src="js/favoritos.js"></script>
+    <script type="module" src="js/moderacion.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

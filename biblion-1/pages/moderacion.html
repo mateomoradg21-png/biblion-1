@@ -1,0 +1,142 @@
+<div class="moderacion-container">
+    <!-- Stats Section -->
+    <div class="moderation-stats">
+        <div class="stat-card">
+            <div class="stat-number" id="pendingCount">0</div>
+            <div class="stat-label">Pendientes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="approvedCount">0</div>
+            <div class="stat-label">Aprobados</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="rejectedCount">0</div>
+            <div class="stat-label">Rechazados</div>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters">
+        <div class="filter-group">
+            <label class="filter-label">Estado</label>
+            <div class="filter-options">
+                <button class="filter-chip active" data-filter="status" data-value="pendiente">Pendientes</button>
+                <button class="filter-chip" data-filter="status" data-value="aprobado">Aprobados</button>
+                <button class="filter-chip" data-filter="status" data-value="rechazado">Rechazados</button>
+                <button class="filter-chip" data-filter="status" data-value="">Todos</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label">Módulo</label>
+            <div class="filter-options">
+                <button class="filter-chip active" data-filter="module" data-value="">Todos</button>
+                <button class="filter-chip" data-filter="module" data-value="repositorio">Repositorio</button>
+                <button class="filter-chip" data-filter="module" data-value="conocimiento">Conocimiento</button>
+                <button class="filter-chip" data-filter="module" data-value="biblioteca">Biblioteca</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Table -->
+    <div class="content-header">
+        <div class="content-stats">
+            <span id="contentCount">0</span> elementos encontrados
+        </div>
+        <div class="content-actions">
+            <select id="sortSelect" class="sort-select">
+                <option value="created_at-desc">Más recientes primero</option>
+                <option value="created_at-asc">Más antiguos primero</option>
+                <option value="title-asc">Alfabético A-Z</option>
+                <option value="title-desc">Alfabético Z-A</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="moderation-table-container">
+        <table class="moderation-table" id="moderationTable">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Módulo</th>
+                    <th>Categoría</th>
+                    <th>Autor</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td colspan="7" class="loading-row">
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Cargando contenido...</p>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-state-icon">⚖️</div>
+        <h3 class="empty-state-title">No hay contenido para moderar</h3>
+        <p class="empty-state-description">
+            No hay contenido pendiente de revisión con los filtros seleccionados.
+        </p>
+    </div>
+</div>
+
+<!-- Moderation Modal -->
+<div class="modal" id="moderationModal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Revisar Contenido</h3>
+            <button class="modal-close" id="closeModerationModal">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="moderation-content">
+                <div class="content-preview">
+                    <h4 id="previewTitle">Título del contenido</h4>
+                    <div class="preview-meta">
+                        <span id="previewModule">Módulo</span>
+                        <span>•</span>
+                        <span id="previewCategory">Categoría</span>
+                        <span>•</span>
+                        <span id="previewAuthor">Autor</span>
+                    </div>
+                    <div class="preview-description" id="previewDescription">
+                        Descripción del contenido...
+                    </div>
+                    <div class="preview-tags" id="previewTags">
+                        <!-- Tags will be loaded here -->
+                    </div>
+                    <div class="preview-links" id="previewLinks">
+                        <!-- Links will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="moderation-actions">
+                    <div class="form-group">
+                        <label for="rejectionReason">Motivo de rechazo (opcional)</label>
+                        <textarea id="rejectionReason" rows="3" placeholder="Explica por qué se rechaza este contenido..."></textarea>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-ghost" id="cancelModeration">Cancelar</button>
+                        <button type="button" class="btn btn-danger" id="rejectBtn">
+                            <span>❌</span>
+                            <span>Rechazar</span>
+                        </button>
+                        <button type="button" class="btn btn-success" id="approveBtn">
+                            <span>✅</span>
+                            <span>Aprobar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="repositorio-container">
+    <!-- Filters Section -->
+    <div class="filters">
+        <div class="filter-group">
+            <label class="filter-label">Año Escolar</label>
+            <div class="filter-options">
+                <button class="filter-chip" data-filter="year" data-value="">Todos</button>
+                <button class="filter-chip" data-filter="year" data-value="1ro">1ro</button>
+                <button class="filter-chip" data-filter="year" data-value="2do">2do</button>
+                <button class="filter-chip" data-filter="year" data-value="3ro">3ro</button>
+                <button class="filter-chip" data-filter="year" data-value="4to">4to</button>
+                <button class="filter-chip" data-filter="year" data-value="5to">5to</button>
+                <button class="filter-chip" data-filter="year" data-value="6to">6to</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label">Materia</label>
+            <div class="filter-options" id="subjectFilters">
+                <button class="filter-chip" data-filter="subject" data-value="">Todas</button>
+                <!-- Subjects will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <label class="filter-label">Tipo de Contenido</label>
+            <div class="filter-options" id="categoryFilters">
+                <!-- Categories will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button class="btn btn-ghost btn-sm" id="clearFilters">Limpiar Filtros</button>
+        </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="content-header">
+        <div class="content-stats">
+            <span id="contentCount">0</span> elementos encontrados
+        </div>
+        <div class="content-actions">
+            <select id="sortSelect" class="sort-select">
+                <option value="created_at-desc">Más recientes primero</option>
+                <option value="created_at-asc">Más antiguos primero</option>
+                <option value="title-asc">Alfabético A-Z</option>
+                <option value="title-desc">Alfabético Z-A</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid grid-auto-fit" id="contentGrid">
+        <!-- Content cards will be loaded here -->
+        <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando contenido...</p>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-state-icon">📁</div>
+        <h3 class="empty-state-title">No hay contenido disponible</h3>
+        <p class="empty-state-description">
+            No se encontró contenido con los filtros seleccionados. 
+            Intenta ajustar los filtros o sé el primero en subir contenido.
+        </p>
+        <button class="btn btn-primary" id="emptyUploadBtn">
+            <span>➕</span>
+            <span>Subir Contenido</span>
+        </button>
+    </div>
+</div>
